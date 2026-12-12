@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#180305">
+<meta name="description" content="백귀야행 〜새벽의 방울〜 · 일본어 음성 리믹스. 무료 가상 메달로 즐기는 파치슬롯"><meta name="robots" content="noindex,nofollow"><title>백귀야행 〜 새벽의 방울 〜 | 百鬼夜行</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ctext y='40' font-size='42'%3E🏮%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="art/night.webp" as="image"><link rel="preload" href="art/mark.webp" as="image">
+<link rel="stylesheet" href="cabinet.css"><link rel="stylesheet" href="show.css">
+</head>
+<body>
+<main>
+<div class="hall" aria-hidden="true"></div>
+<header>
+ <div class="tray">
+  <div class="wallet"><div class="coin" aria-hidden="true">鈴</div><div><span>가상 지갑</span><strong id="wallet">5,000</strong></div></div>
+  <button type="button" id="insert" title="가상 500으로 메달 50개 투입"><span>＋</span> 500 투입</button>
+ </div>
+ <div class="tools">
+  <button type="button" id="sound" aria-pressed="false" title="소리 켜기" aria-label="소리 켜기"><svg aria-hidden="true" class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="speaking" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+  <button type="button" id="help" title="게임 방법 및 소리 설정" aria-label="게임 방법 및 소리 설정"><svg aria-hidden="true" class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M9 9a3.1 3.1 0 1 1 4.5 2.8Q12 12.5 12 14M12 17h.01"/></svg></button>
+  <button type="button" id="expand" aria-label="전체 화면" title="전체 화면"><svg aria-hidden="true" class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path class="full" d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><path class="small" d="M3 9h6V4m6 0v5h6m0 6h-6v5M9 20v-5H3"/></svg></button>
+ </div>
+</header>
+
+<section class="cab normal" aria-label="백귀야행 새벽의 방울">
+<div class="visor">
+ <canvas id="film" aria-hidden="true"></canvas>
+ <div id="title"><h1>백귀야행 <span>새벽의 방울</span></h1><button id="begin">▶　게임 시작</button></div>
+ <button id="tour">모드 체험</button>
+ <div id="hud" hidden><div id="zone"></div><div id="stock"></div><div id="objective"></div></div>
+ <div id="order"></div>
+ <div id="script" role="status" hidden></div>
+ <button id="push" hidden>PUSH</button>
+ <button id="skip" hidden>건너뛰기 »</button>
+</div>
+<div class="inside">
+<div class="reel-case">
+ <section class="panel left">
+  <div class="unit"><span>회전 수</span><strong id="g-count">0000</strong></div>
+  <div class="state"><b id="mode">일반</b><span id="progress">NORMAL</span><div id="lights" aria-hidden="true"></div></div>
+ </section>
+ <div class="window" id="reels">
+     <div class="reel" role="img" aria-label="왼쪽 릴"></div><div class="reel" role="img" aria-label="가운데 릴"></div><div class="reel" role="img" aria-label="오른쪽 릴"></div>
+ <div class="line" aria-hidden="true"></div>
+ </div>
+ <section class="panel right">
+  <div class="unit"><span>보유 메달</span><strong id="balls">0</strong></div>
+  <div class="unit"><span>획득</span><strong id="payout">0</strong></div>
+ </section>
+</div>
+</div>
+<div class="console">
+ <div class="buttons">
+  <button class="control lever" id="start" aria-keyshortcuts="Space" aria-label="시작 레버" title="레버 당기기 (Space)"><span class="cap" aria-hidden="true"></span><span class="pull">시작</span></button>
+  <button class="control stop s0" disabled aria-keyshortcuts="1" aria-label="왼쪽 릴 정지"><span class="cap" aria-hidden="true">1<i id="stopLamp0"></i></span></button>
+<button class="control stop s1" disabled aria-keyshortcuts="2" aria-label="가운데 릴 정지"><span class="cap" aria-hidden="true">2<i id="stopLamp1"></i></span></button>
+<button class="control stop s2" disabled aria-keyshortcuts="3" aria-label="오른쪽 릴 정지"><span class="cap" aria-hidden="true">3<i id="stopLamp2"></i></span></button>
+  <button class="control credit" id="bet" aria-pressed="false" title="메달 3개 준비" aria-label="메달 3개 준비"><span class="cap" aria-hidden="true">BET</span></button>
+ </div>
+ <div class="lcd"><p id="msg" role="status" aria-live="polite" aria-atomic="true"></p><span id="loader" aria-hidden="true"></span></div>
+ <p id="hint"></p>
+</div>
+<div class="trim" aria-hidden="true"><i></i><i></i><b></b></div>
+<div class="twinkles" aria-hidden="true"></div>
+</section>
+<footer>
+ <div class="keys"><div><kbd>Space</kbd> 레버</div><div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 정지</div></div>
+ <div class="machine"><button id="demo">모드 체험</button>
+ <button id="reset" title="처음부터 다시 시작" aria-label="처음부터 다시 시작"><svg aria-hidden="true" class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button></div>
+ <span class="disclaimer">가상 메달 전용</span>
+</footer>
+</main>
+
+<dialog id="gallery">
+<div class="bar"><h2>모드 체험</h2><button class="close" aria-label="닫기">×</button></div>
+<p>장면을 고르면 그 지점부터 직접 플레이합니다. 체험 중에는 본게임의 메달과 진행 기록이 그대로 유지됩니다.</p>
+<div id="cards"></div>
+<button class="primary" id="resume">본게임으로 돌아가기</button>
+</dialog>
+<dialog id="info">
+<div class="bar"><h2>백귀야행 · 새벽의 방울</h2><button class="close" aria-label="닫기">×</button></div>
+<p>축제의 마지막 불꽃이 꺼진 밤, 무녀 린의 쌍둥이 언니 레이가 귀신의 행렬에 끌려갔다. 두 사람을 잇는 건 같은 소리를 내는 작은 방울 한 쌍. 해가 뜨기 전에 가면을 깨고 레이를 되찾아라.</p>
+<h3>소리와 연출</h3><div id="mixer">
+<label>배경음악<input type="range" min="0" max="100" data-bus="0"><output></output></label><label>일본어 음성<input type="range" min="0" max="100" data-bus="1"><output></output></label><label>효과음<input type="range" min="0" max="100" data-bus="2"><output></output></label>
+<label><input type="checkbox" id="calm"> 화면 흔들림과 섬광 줄이기</label>
+</div>
+<p class="fine">일본어 음성은 AI로 합성했습니다 · Qwen3-TTS</p>
+<h3>기본 조작</h3>
+<p>검은 레버를 당기거나 Space를 누르면 3메달로 회전합니다. 메달이 부족하면 가상 지갑에서 500을 써서 50메달을 자동 투입합니다. BET으로 미리 준비해도 됩니다. 환전이나 결제 기능은 없습니다.</p>
+<p>빨간 버튼 1·2·3 또는 릴을 눌러 각각 정지합니다. 순서 안내가 뜨면 가장 크게 빛나는 번호부터 누르세요. PUSH는 화면을 누르거나 Space로 결과를 공개합니다. 누르는 속도는 결과에 영향을 주지 않습니다.</p>
+<h3>가운데 가로줄만 판정</h3>
+<div class="pays"><div><i style="background-position:0% 0%"></i>체리 2</div><div><i style="background-position:50% 0%"></i>벨 8</div><div><i style="background-position:100% 0%"></i>빨간 7  30</div><div><i style="background-position:0% 100%"></i>리플레이 3</div><div><i style="background-position:50% 100%"></i>수박 5</div><div><i style="background-position:100% 100%"></i>여우 12</div></div>
+<p>같은 그림 3개를 맞히면 표시된 메달을 받습니다. 리플레이는 3메달을 돌려줍니다. 체리·수박·여우·빨간 7은 희귀역입니다.</p>
+<h3>새벽까지 가는 길</h3>
+<ol>
+<li><b>여름 축제</b> 당첨마다 혼불 1개, 희귀역은 2개. 빈손으로 3회 연속 돌려도 1개를 얻습니다. 3개를 모으면 전조 2G가 시작됩니다.</li>
+<li><b>천 개의 문 · CZ</b> 전조 중 희귀역으로 부적을 미리 얻을 수 있습니다. 5G 안에 부적 3장을 모으세요. 당첨은 1장, 희귀역은 2장입니다. G는 남은 회전 수입니다.</li>
+<li><b>백귀 러시 · AT</b> 세트당 7G. 정지 순서 성공 시 벨이 완성됩니다. 성공할 때마다 결전에서 유리해집니다. 체리·수박은 1G, 여우·빨간 7은 2G와 부활 1회를 추가합니다.</li>
+<li><b>가면 결전</b> 2G 동안 금을 3개 내면 승리합니다. 당첨은 1개, 희귀역은 2개, 러시 순서 성공 2회당 1개를 더합니다. 부족해도 부활권이나 마지막 역전 추첨으로 살아날 수 있습니다. 첫 승리는 러시 계속, 두 번째 승리는 구미 각성입니다.</li>
+<li><b>구미 각성 · 상위 AT</b> 첫 회전은 빨간 7 확정. 9G 동안 순서 성공 시 벨, 희귀역은 남은 회전 수를 더합니다. 마지막 회전에 새벽의 결말이 열립니다.</li>
+<li><b>잔불</b> 결전 패배나 엔딩 후 3G 안에 희귀역으로 러시에 복귀합니다. 실패하면 축제로 돌아갑니다.</li>
+</ol>
+<p class="fine">진행은 이 탭에 저장됩니다. 모드 체험에서는 별도 메달을 사용합니다.</p>
+<button class="primary close">게임으로</button></dialog>
+<dialog id="confirm"><h2>처음부터 다시 시작할까요?</h2><p>현재 게임의 메달과 진행 기록을 지우고 서막으로 돌아갑니다.</p><div class="choice"><button class="close">취소</button><button id="again" class="primary">처음부터</button></div></dialog>
+<script defer src="mix.js"></script><script defer src="show.js"></script><script defer src="game.js"></script>
+</body></html>
