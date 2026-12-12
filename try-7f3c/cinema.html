@@ -736,7 +736,7 @@ function spin(reload=false){
   shoot('swipe',670);if(s.left===1){ready=t+850;signal('fan')}
  }
  else if(s.mode==='night'&&[3,7,8].includes(r.a)){chanceUntil=t+5450;ready=t+1330;playChance()}
- else if(s.mode==='night'&&s.charge>=7){if(now()>nextVoice&&r.extra<.46)say('whisper');signal('reach');shoot('swipe',705)}
+ else if(s.mode==='night'&&s.charge>=7){signal('reach');shoot('swipe',705)}
 
  else shoot('swipe',640);
  reels.forEach((z,i)=>{
@@ -793,12 +793,27 @@ function playChance(){
  grand('chance',1370);
  say('unseal',.08);fxPlay('paper',.82);shoot('fan',810);showCut('好 機','찬스','',840)
 }
+// Separate from reel outcomes. Both the live game and the mode sampler share this limit.
+const whisperKey=KEY+'-omen-cue';
+let lastWhisper=0,omenVisits=0;
+function omenCue(){
+ const stamp=Date.now();
+ try{
+  const stored=Number(localStorage.getItem(whisperKey));
+  if(stored>lastWhisper&&stored<=stamp)lastWhisper=stored;
+ }catch{}
+ omenVisits=Math.min(4,omenVisits+1);
+ if(omenVisits<4||stamp-lastWhisper<90000||now()<nextVoice||document.hidden)return null;
+ omenVisits=0;lastWhisper=stamp;
+ try{localStorage.setItem(whisperKey,String(stamp))}catch{}
+ return 'whisper'
+}
 function beginOmen(certain,seed){
  const previous=s.charge;
  enter('omen',3);
  s.signPass=signOpens(certain,seed,s.setting);
  s.signReturn=previous;
- scene('omen','whisper','予 兆','전조  ·  기척','3 G','rise',1440);
+ scene('omen',omenCue(),'予 兆','전조  ·  기척','3 G','rise',1440);
  warm('seal')
 }
 function progressOmen(a,r){
@@ -831,7 +846,7 @@ function scene(mode,voice,title,top,sub,effect='rise',ms=1760){
  grand(mode,ms,voice==='more'?'+3 G':mode==='ultra'&&sub==='+5 G'?'+5 G':s.left+' G');
  if(mode==='fire'&&voice==='get')voice='rush';
  if(mode==='omen'||mode==='blue'){
-  shoot(effect,ms);showCut(title,top,sub,880);say(mode==='omen'?'whisper':'mooncall',.105);fxPlay('tide',.78);busyUntil=now()+ms;return
+  shoot(effect,ms);showCut(title,top,sub,880);if(mode==='blue')say('mooncall',.105);else if(voice)say(voice,.105);else hush();fxPlay('tide',.78);busyUntil=now()+ms;return
  }
  shoot(effect,ms);burst(270,U*.48,100);showCut(title,top,sub,ms+240);say(voice,.105);chime(true);busyUntil=now()+ms;game.classList.toggle('fever',mode==='ultra'||effect==='seven')
 }
